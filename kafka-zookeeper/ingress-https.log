@@ -1,0 +1,21 @@
+nohup: ignoring input
+Forwarding from 0.0.0.0:8441 -> 443
+Handling connection for 8441
+Handling connection for 8441
+E1002 00:45:37.235994  291195 portforward.go:404] "Unhandled Error" err="error copying from local connection to remote stream: writeto tcp4 127.0.0.1:8441->127.0.0.1:56216: read tcp4 127.0.0.1:8441->127.0.0.1:56216: read: connection reset by peer"
+Handling connection for 8441
+Handling connection for 8441
+Handling connection for 8441
+Handling connection for 8441
+Handling connection for 8441
+Handling connection for 8441
+Handling connection for 8441
+Handling connection for 8441
+Handling connection for 8441
+Handling connection for 8441
+Handling connection for 8441
+Handling connection for 8441
+Handling connection for 8441
+Handling connection for 8441
+Handling connection for 8441
+error: lost connection to pod

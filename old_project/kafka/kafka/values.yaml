@@ -1,0 +1,83 @@
+# Global settings
+nameOverride: ""
+fullnameOverride: ""
+
+# IMPORTANT: This chart is configured to use LOCAL IMAGES ONLY
+# Make sure you have the following images available locally:
+# - zookeeper:3.8.4
+# - apache/kafka:3.7.0
+# 
+# To load images locally, use:
+# docker load < zookeeper-3.8.4.tar
+# docker load < apache-kafka-3.7.0.tar
+
+# Zookeeper configuration
+zookeeper:
+  enabled: true
+  image:
+    repository: zookeeper
+    tag: "3.8.4"
+    pullPolicy: Never  # Use local images only
+  replicaCount: 1
+  resources:
+    requests:
+      memory: "256Mi"
+      cpu: "100m"
+    limits:
+      memory: "512Mi"
+      cpu: "250m"
+
+# Kafka configuration
+kafka:
+  enabled: true
+  image:
+    repository: apache/kafka
+    tag: "3.7.0"
+    pullPolicy: Never  # Use local images only
+  replicaCount: 1
+  resources:
+    requests:
+      memory: "512Mi"
+      cpu: "250m"
+    limits:
+      memory: "1Gi"
+      cpu: "500m"
+  # Kafka configuration
+  config:
+    # Auto create topics
+    autoCreateTopicsEnable: true
+    # Log retention
+    logRetentionHours: 168
+    # Number of partitions
+    numPartitions: 1
+    # Replication factor
+    offsetsTopicReplicationFactor: 1
+    transactionStateLogReplicationFactor: 1
+    transactionStateLogMinIsr: 1
+
+# Service configuration
+service:
+  type: ClusterIP
+  kafkaPort: 9092
+  kafkaInternalPort: 9093
+  zookeeperPort: 2181
+  zookeeperPeerPort: 2888
+  zookeeperLeaderElectionPort: 3888
+
+# Persistence configuration
+persistence:
+  enabled: false
+  storageClass: ""
+  accessMode: ReadWriteOnce
+  size: 10Gi
+
+# Security configuration
+security:
+  enabled: false
+  # Add security configurations here if needed
+
+# Monitoring configuration
+monitoring:
+  enabled: false
+  # Add monitoring configurations here if needed
+

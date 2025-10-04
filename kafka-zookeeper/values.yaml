@@ -1,0 +1,31 @@
+namespace: loyalty-platform
+
+zookeeper:
+  enabled: true
+  replicaCount: 1
+  image:
+    repository: zookeeper
+    tag: "3.8.4"
+    pullPolicy: Never
+  service:
+    port: 2181
+  persistence:
+    enabled: false
+    size: 1Gi
+    hostPath: /data/zookeeper
+    storageClass: ""
+
+kafka:
+  enabled: true
+  replicaCount: 1
+  image:
+    repository: apache/kafka
+    tag: "3.7.0"
+    pullPolicy: Never
+  service:
+    port: 9092
+  persistence:
+    enabled: false
+    size: 2Gi
+    hostPath: /data/kafka
+    storageClass: ""

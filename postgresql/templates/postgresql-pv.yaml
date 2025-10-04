@@ -1,0 +1,16 @@
+{{- if .Values.postgresql.persistence.enabled }}
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: postgresql-pv
+  namespace: {{ .Values.namespace }}
+spec:
+  capacity:
+    storage: {{ .Values.postgresql.persistence.size }}
+  accessModes:
+    - ReadWriteOnce
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: {{ .Values.postgresql.persistence.storageClass | default "standard" }}  # Ensure this matches the PVC storageClass
+  hostPath:
+    path: {{ .Values.postgresql.persistence.hostPath | default "/data/postgresql" }}
+{{- end }}

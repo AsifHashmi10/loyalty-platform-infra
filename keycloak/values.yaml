@@ -1,0 +1,105 @@
+# Keycloak Configuration
+keycloak:
+  enabled: true
+  replicas: 1
+
+  image:
+    repository: docker.io/keycloak/keycloak
+    tag: "26.0.2"
+    pullPolicy: IfNotPresent
+
+  adminUser: lpkcadmin
+  adminPassword: lpmanage
+
+  service:
+    type: ClusterIP
+    port: 8080
+
+  database:
+    enabled: true
+    image: postgres:17
+    user: lpkcpguser
+    password: lpmanage
+    name: keycloak-db
+    host: loyalty-platform-v1-keycloak-postgres
+    port: 5432
+    storage:
+      enabled: true
+      type: pvc
+      pvc:
+        accessMode: ReadWriteOnce
+        size: 1Gi
+        storageClassName: standard
+      mountPath: "/var/lib/postgresql/data"
+
+  initContainers:
+    - name: wait-for-db
+      image: busybox:1.36
+      command:
+        - sh
+        - -c
+        - |
+          echo "Waiting for Postgres..."
+          until nc -z -v -w30 loyalty-platform-v1-keycloak-postgres 5432; do
+            echo "Database is unavailable - sleeping"
+            sleep 5
+          done
+          echo "Database is up - continuing"
+      resources:
+        limits:
+          cpu: 50m
+          memory: 50Mi
+        requests:
+          cpu: 10m
+          memory: 20Mi
+
+  args:
+    - start-dev
+    - --http-port=8080
+    - --hostname-strict=false
+    - --http-relative-path=/auth
+    - --proxy-headers=xforwarded
+
+  resources:
+    requests:
+      cpu: 500m
+      memory: 1Gi
+    limits:
+      cpu: 1
+      memory: 2Gi
+
+  readinessProbe:
+    httpGet:
+      path: /auth/realms/master
+      port: http
+    initialDelaySeconds: 60
+    periodSeconds: 10
+    timeoutSeconds: 5
+    failureThreshold: 3
+
+  livenessProbe:
+    httpGet:
+      path: /auth/realms/master
+      port: http
+    initialDelaySeconds: 90
+    periodSeconds: 10
+    timeoutSeconds: 5
+    failureThreshold: 3
+
+  ingress:
+    enabled: true
+    className: "nginx"
+    annotations:
+      nginx.ingress.kubernetes.io/backend-protocol: "HTTP"
+      nginx.ingress.kubernetes.io/force-ssl-redirect: "true"
+      nginx.ingress.kubernetes.io/x-forwarded-prefix: "/auth"
+      cert-manager.io/cluster-issuer: "dev-ca-issuer"
+    hosts:
+      - host: loyaltyplatform.test
+        paths:
+          - path: /auth
+            pathType: Prefix
+    tls:
+      - hosts:
+          - loyaltyplatform.test
+        secretName: keycloak-loyaltyplatform-tls

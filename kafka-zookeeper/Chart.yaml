@@ -1,0 +1,5 @@
+apiVersion: v2
+name: kafka-zookeeper
+description: Kafka + Zookeeper Helm chart (with persistence, KIND local images)
+version: 0.1.0
+appVersion: "1.0"

@@ -1,0 +1,43 @@
+namespace: loyalty-platform
+
+configServer:
+  image:
+    repository: docker.io/library/loyalty-config-server-app
+    tag: "latest"
+    pullPolicy: IfNotPresent
+  replicaCount: 1
+  service:
+    type: ClusterIP
+    port: 8888
+
+  ingress:
+    enabled: true
+    className: "nginx"
+    annotations:
+      nginx.ingress.kubernetes.io/rewrite-target: /
+      cert-manager.io/cluster-issuer: "dev-ca-issuer"
+    hosts:
+      - host: loyaltyplatform.test
+        paths:
+          - path: /config
+            pathType: Prefix
+    tls:
+      - hosts:
+          - loyaltyplatform.test
+        secretName: configserver-loyaltyplatform-tls
+
+postgresql:
+  image:
+    repository: postgres
+    tag: "17"
+    pullPolicy: IfNotPresent
+  user: lpuser
+  password: lpmanage
+  dbName: configdb
+  service:
+    port: 5432
+  persistence:
+    enabled: true
+    size: 1Gi
+    storageClass: "standard"  # <-- Set a valid StorageClass, or leave it empty if using default
+    hostPath: /data/config-server-postgres   # hostPath on KIND nodes

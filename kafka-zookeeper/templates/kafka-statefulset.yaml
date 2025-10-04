@@ -1,0 +1,126 @@
+{{- if .Values.kafka.enabled }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kafka
+  namespace: {{ .Values.namespace }}
+  labels:
+    app: kafka
+spec:
+  replicas: {{ .Values.kafka.replicaCount }}
+  selector:
+    matchLabels:
+      app: kafka
+  template:
+    metadata:
+      labels:
+        app: kafka
+    spec:
+      initContainers:
+        - name: wait-for-zookeeper
+          image: busybox:1.36
+          command:
+            - sh
+            - -c
+            - >
+              echo "Waiting for Zookeeper to be ready...";
+              until nc -z zookeeper {{ .Values.zookeeper.service.port }}; do
+                echo "Zookeeper not ready, waiting...";
+                sleep 5;
+              done;
+              echo "Zookeeper is ready!";
+              sleep 10;
+      containers:
+        - name: kafka
+          image: "{{ .Values.kafka.image.repository }}:{{ .Values.kafka.image.tag }}"
+          imagePullPolicy: {{ .Values.kafka.image.pullPolicy }}
+          ports:
+            - containerPort: 9092
+              name: kafka
+            - containerPort: 9093
+              name: kafka-internal
+          env:
+            - name: KAFKA_BROKER_ID
+              value: "1"
+            - name: KAFKA_ZOOKEEPER_CONNECT
+              value: "zookeeper:{{ .Values.zookeeper.service.port }}"
+            - name: KAFKA_ADVERTISED_LISTENERS
+              value: "PLAINTEXT://kafka:9092,PLAINTEXT_INTERNAL://kafka:9093"
+            - name: KAFKA_LISTENER_SECURITY_PROTOCOL_MAP
+              value: "PLAINTEXT:PLAINTEXT,PLAINTEXT_INTERNAL:PLAINTEXT"
+            - name: KAFKA_INTER_BROKER_LISTENER_NAME
+              value: "PLAINTEXT_INTERNAL"
+            - name: KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR
+              value: "1"
+            - name: KAFKA_TRANSACTION_STATE_LOG_MIN_ISR
+              value: "1"
+            - name: KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR
+              value: "1"
+            - name: KAFKA_AUTO_CREATE_TOPICS_ENABLE
+              value: "true"
+            - name: KAFKA_LOG_DIRS
+              value: "/kafka-logs"
+            - name: KAFKA_LOG_RETENTION_HOURS
+              value: "168"
+            - name: KAFKA_NUM_PARTITIONS
+              value: "1"
+          command:
+            - sh
+            - -c
+            - |
+              # Set up environment and start Kafka
+              export KAFKA_LOG4J_OPTS="-Dlog4j.configuration=file:/opt/kafka/config/log4j.properties"
+              export KAFKA_HEAP_OPTS="-Xmx512M -Xms512M"
+              
+              # Debug: Show what's available in the image
+              echo "=== Debugging Kafka image structure ==="
+              echo "Current directory: $(pwd)"
+              echo "Contents of /opt:"
+              ls -la /opt/ 2>/dev/null || echo "No /opt directory"
+              echo "Contents of /usr:"
+              ls -la /usr/ 2>/dev/null || echo "No /usr directory"
+              echo "Contents of /kafka:"
+              ls -la /kafka/ 2>/dev/null || echo "No /kafka directory"
+              echo "Looking for kafka scripts:"
+              find / -name "*kafka*" -type f 2>/dev/null | head -10
+              echo "========================================"
+              
+              # Try different possible script locations
+              if [ -f "/opt/kafka/bin/kafka-server-start.sh" ]; then
+                echo "Using /opt/kafka/bin/kafka-server-start.sh"
+                exec /opt/kafka/bin/kafka-server-start.sh /opt/kafka/config/server.properties
+              elif [ -f "/usr/bin/kafka-server-start.sh" ]; then
+                echo "Using /usr/bin/kafka-server-start.sh"
+                exec /usr/bin/kafka-server-start.sh /opt/kafka/config/server.properties
+              elif [ -f "/kafka/bin/kafka-server-start.sh" ]; then
+                echo "Using /kafka/bin/kafka-server-start.sh"
+                exec /kafka/bin/kafka-server-start.sh /opt/kafka/config/server.properties
+              elif [ -f "/usr/local/bin/kafka-server-start.sh" ]; then
+                echo "Using /usr/local/bin/kafka-server-start.sh"
+                exec /usr/local/bin/kafka-server-start.sh /opt/kafka/config/server.properties
+              else
+                echo "Error: kafka-server-start.sh not found in expected locations"
+                echo "Trying to find any kafka executable:"
+                find / -name "*kafka*" -executable -type f 2>/dev/null | head -10
+                exit 1
+              fi
+          resources:
+            requests:
+              memory: "512Mi"
+              cpu: "250m"
+            limits:
+              memory: "1Gi"
+              cpu: "500m"
+          volumeMounts:
+            - name: kafka-logs
+              mountPath: /kafka-logs
+            - name: kafka-config
+              mountPath: /opt/kafka/config/server.properties
+              subPath: server.properties
+      volumes:
+        - name: kafka-logs
+          emptyDir: {}
+        - name: kafka-config
+          configMap:
+            name: kafka-config
+{{- end }}
