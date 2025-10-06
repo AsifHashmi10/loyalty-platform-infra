@@ -1,0 +1,17 @@
+apiVersion: v2
+name: account-management-service
+description: A Helm chart for Account Management Service (AMS)
+type: application
+version: 0.1.0
+appVersion: "1.0.0"
+maintainers:
+  - name: Innovation Team
+    email: sjilani@innovationteam.com
+keywords:
+  - spring-boot
+  - microservice
+  - account-management
+  - keycloak
+home: https://github.com/innovationteam/loyalty-platform
+sources:
+  - https://github.com/innovationteam/loyalty-platform

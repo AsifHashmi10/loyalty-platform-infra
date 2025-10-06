@@ -1,0 +1,108 @@
+# Default values for account-management-service
+replicaCount: 1
+
+image:
+  repository: 172.20.150.18:5000/ams
+  tag: "latest"
+  pullPolicy: IfNotPresent
+
+imagePullSecrets:
+  - name: regcred
+
+nameOverride: ""
+fullnameOverride: "account-management-service"
+
+namespaceOverride: loyalty-platform
+
+serviceAccount:
+  create: true
+  annotations: {}
+  name: ""
+
+podAnnotations: {}
+
+podSecurityContext:
+  runAsNonRoot: true
+  runAsUser: 1000
+  fsGroup: 1000
+
+securityContext:
+  allowPrivilegeEscalation: false
+  capabilities:
+    drop:
+      - ALL
+  readOnlyRootFilesystem: false
+  runAsNonRoot: true
+  runAsUser: 1000
+
+service:
+  type: ClusterIP
+  port: 8080
+  targetPort: 8080
+
+ingress:
+  enabled: true
+  nameOverride: "ams"
+  className: nginx
+  annotations:
+    cert-manager.io/cluster-issuer: "dev-ca-issuer"
+    kubernetes.io/ingress.class: nginx
+    nginx.ingress.kubernetes.io/rewrite-target: /
+  hosts:
+    - host: loyaltyplatform.test
+      paths:
+        - path: /ams
+          pathType: Prefix
+          backend:
+            service:
+              name: account-management-service
+              port:
+                number: 8080
+  tls:
+    - hosts:
+        - loyaltyplatform.test
+      secretName: ams-loyaltyplatform-tls
+
+
+resources:
+  limits:
+    cpu: 1000m
+    memory: 1Gi
+  requests:
+    cpu: 500m
+    memory: 512Mi
+
+autoscaling:
+  enabled: false
+  minReplicas: 1
+  maxReplicas: 10
+  targetCPUUtilizationPercentage: 80
+
+nodeSelector: {}
+
+tolerations: []
+
+affinity: {}
+
+keycloak:
+  endpoint: "http://loyalty-platform-v1-keycloak:8080/auth"
+  realm: "loyalty-platform"
+  application:
+    clientId: "loyalty-platform"
+    clientSecret: "wqUI4XS7FRPIgqxMJQgnUxkYOiLtPvag"
+
+env:
+  - name: SPRING_PROFILES_ACTIVE
+    value: "kubernetes"
+  - name: TZ
+    value: "Asia/Riyadh"
+  - name: AMS_PORT
+    value: "8080"
+
+healthCheck:
+  enabled: true
+  path: "/actuator/health"
+  initialDelaySeconds: 60
+  periodSeconds: 30
+  timeoutSeconds: 10
+  failureThreshold: 3

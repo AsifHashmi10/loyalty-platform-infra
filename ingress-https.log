@@ -1,0 +1,41 @@
+nohup: ignoring input
+Forwarding from 0.0.0.0:8441 -> 443
+Handling connection for 8441
+Handling connection for 8441
+Handling connection for 8441
+Handling connection for 8441
+Handling connection for 8441
+Handling connection for 8441
+Handling connection for 8441
+Handling connection for 8441
+Handling connection for 8441
+Handling connection for 8441
+E1005 09:17:42.837264   26744 portforward.go:404] "Unhandled Error" err="error copying from local connection to remote stream: writeto tcp4 127.0.0.1:8441->127.0.0.1:57948: read tcp4 127.0.0.1:8441->127.0.0.1:57948: read: connection reset by peer"
+Handling connection for 8441
+Handling connection for 8441
+Handling connection for 8441
+Handling connection for 8441
+Handling connection for 8441
+Handling connection for 8441
+Handling connection for 8441
+Handling connection for 8441
+Handling connection for 8441
+Handling connection for 8441
+Handling connection for 8441
+Handling connection for 8441
+Handling connection for 8441
+Handling connection for 8441
+Handling connection for 8441
+Handling connection for 8441
+Handling connection for 8441
+Handling connection for 8441
+Handling connection for 8441
+Handling connection for 8441
+Handling connection for 8441
+Handling connection for 8441
+Handling connection for 8441
+Handling connection for 8441
+Handling connection for 8441
+Handling connection for 8441
+E1006 11:01:32.916531   26744 portforward.go:404] "Unhandled Error" err="error copying from local connection to remote stream: writeto tcp4 127.0.0.1:8441->127.0.0.1:37118: read tcp4 127.0.0.1:8441->127.0.0.1:37118: read: connection reset by peer"
+Handling connection for 8441
