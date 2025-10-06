@@ -2,7 +2,7 @@
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
-  name: {{ include "loyalty-platform-v1.fullname" . }}-keycloak
+  name: {{ include "loyalty-platform.fullname" . }}-keycloak
   labels:
     app: keycloak
   annotations:
@@ -13,7 +13,7 @@ spec:
   ingressClassName: {{ .Values.keycloak.ingress.className | quote }}
   rules:
     {{- range .Values.keycloak.ingress.hosts }}
-    - host: {{ .host }}
+    - host: {{ .host | default .Values.global.domain }}
       http:
         paths:
           {{- range .paths }}
@@ -21,7 +21,7 @@ spec:
             pathType: {{ .pathType }}
             backend:
               service:
-                name: {{ include "loyalty-platform-v1.fullname" $ }}-keycloak
+                name: {{ include "loyalty-platform.fullname" $ }}-keycloak
                 port:
                   number: {{ $.Values.keycloak.service.port }}
           {{- end }}

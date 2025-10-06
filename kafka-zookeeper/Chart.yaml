@@ -1,5 +1,21 @@
 apiVersion: v2
 name: kafka-zookeeper
-description: Kafka + Zookeeper Helm chart (with persistence, KIND local images)
+description: Apache Kafka with Zookeeper Helm chart for event streaming and message queuing with persistence support for KIND local development
+type: application
 version: 0.1.0
 appVersion: "1.0"
+maintainers:
+  - name: Innovation Team
+    email: sjilani@innovationteam.com
+keywords:
+  - kafka
+  - zookeeper
+  - event-streaming
+  - message-queue
+  - apache-kafka
+  - microservices
+  - messaging
+  - persistence
+home: https://github.com/innovationteam/loyalty-platform
+sources:
+  - https://github.com/innovationteam/loyalty-platform

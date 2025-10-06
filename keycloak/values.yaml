@@ -1,3 +1,7 @@
+# Global configuration
+global:
+  domain: "loyaltyplatform.test"
+
 # Keycloak Configuration
 keycloak:
   enabled: true
@@ -9,7 +13,7 @@ keycloak:
     pullPolicy: IfNotPresent
 
   adminUser: lpkcadmin
-  adminPassword: lpmanage
+  adminPassword: CHANGE_ME_IN_PRODUCTION
 
   service:
     type: ClusterIP
@@ -19,9 +23,9 @@ keycloak:
     enabled: true
     image: postgres:17
     user: lpkcpguser
-    password: lpmanage
+    password: CHANGE_ME_IN_PRODUCTION
     name: keycloak-db
-    host: loyalty-platform-v1-keycloak-postgres
+    host: loyalty-platform-keycloak-postgres
     port: 5432
     storage:
       enabled: true

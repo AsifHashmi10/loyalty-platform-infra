@@ -1,4 +1,4 @@
-namespace: loyalty-platform
+namespace: ""
 
 postgresql:
   enabled: true
@@ -7,7 +7,7 @@ postgresql:
     tag: "17"
     pullPolicy: IfNotPresent
   user: lpuser
-  password: lpmanage
+  password: CHANGE_ME_IN_PRODUCTION
   dbName: loyalty_db
   service:
     port: 5432

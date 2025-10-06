@@ -2,7 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: config-server
-  namespace: {{ .Values.namespace }}
+  namespace: {{ .Values.namespace | default .Release.Namespace }}
 spec:
   replicas: {{ .Values.configServer.replicaCount }}
   selector:
@@ -32,3 +32,14 @@ spec:
               secretKeyRef:
                 name: config-server-db-secret
                 key: POSTGRES_PASSWORD
+          - name: JAVA_OPTS
+            value: "-Xms256m -Xmx384m -XX:+UseG1GC"
+          - name: SPRING_PROFILES_ACTIVE
+            value: "kubernetes"
+        resources:
+          requests:
+            memory: "256Mi"
+            cpu: "100m"
+          limits:
+            memory: "512Mi"
+            cpu: "500m"

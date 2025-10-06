@@ -1,6 +1,21 @@
 apiVersion: v2
 name: postgresql
-description: PostgreSQL Helm chart for KIND
+description: PostgreSQL database Helm chart for KIND local development with persistent storage and high availability support
 type: application
 version: 0.1.0
 appVersion: "17"
+maintainers:
+  - name: Innovation Team
+    email: sjilani@innovationteam.com
+keywords:
+  - postgresql
+  - database
+  - sql
+  - persistence
+  - storage
+  - microservices
+  - data-management
+  - kind
+home: https://github.com/innovationteam/loyalty-platform
+sources:
+  - https://github.com/innovationteam/loyalty-platform

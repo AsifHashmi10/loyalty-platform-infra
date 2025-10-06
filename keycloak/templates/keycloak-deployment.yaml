@@ -2,7 +2,7 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: {{ include "loyalty-platform-v1.fullname" . }}-keycloak
+  name: {{ include "loyalty-platform.fullname" . }}-keycloak
   labels:
     app: keycloak
 spec:
@@ -34,7 +34,7 @@ spec:
             - name: KC_DB
               value: "postgres"
             - name: KC_DB_URL_HOST
-              value: "{{ include "loyalty-platform-v1.fullname" . }}-keycloak-postgres"
+              value: "{{ .Values.keycloak.database.host }}"
             - name: KC_DB_URL_PORT
               value: "{{ .Values.keycloak.database.port }}"
             - name: KC_DB_URL_DATABASE

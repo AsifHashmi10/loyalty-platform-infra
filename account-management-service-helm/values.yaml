@@ -1,6 +1,11 @@
 # Default values for account-management-service
 replicaCount: 1
 
+# Global configuration
+global:
+  domain: "loyaltyplatform.test"
+  namespace: "loyalty-platform"
+
 image:
   repository: 172.20.150.18:5000/ams
   tag: "latest"
@@ -12,7 +17,7 @@ imagePullSecrets:
 nameOverride: ""
 fullnameOverride: "account-management-service"
 
-namespaceOverride: loyalty-platform
+namespaceOverride: ""
 
 serviceAccount:
   create: true
@@ -85,11 +90,12 @@ tolerations: []
 affinity: {}
 
 keycloak:
-  endpoint: "http://loyalty-platform-v1-keycloak:8080/auth"
+  serviceName: "loyalty-platform-keycloak"
+  servicePort: 8080
   realm: "loyalty-platform"
   application:
     clientId: "loyalty-platform"
-    clientSecret: "wqUI4XS7FRPIgqxMJQgnUxkYOiLtPvag"
+    clientSecret: "CHANGE_ME_IN_PRODUCTION"
 
 env:
   - name: SPRING_PROFILES_ACTIVE

@@ -1,4 +1,8 @@
-namespace: loyalty-platform
+namespace: ""
+
+# Global configuration
+global:
+  domain: "loyaltyplatform.test"
 
 configServer:
   image:
@@ -32,7 +36,7 @@ postgresql:
     tag: "17"
     pullPolicy: IfNotPresent
   user: lpuser
-  password: lpmanage
+  password: CHANGE_ME_IN_PRODUCTION
   dbName: configdb
   service:
     port: 5432

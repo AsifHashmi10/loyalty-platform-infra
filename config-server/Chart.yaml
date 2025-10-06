@@ -1,6 +1,19 @@
 apiVersion: v2
 name: config-server
-description: Spring Boot Config Server with PostgreSQL
+description: Spring Boot Config Server with PostgreSQL for centralized configuration management in microservices architecture
 type: application
 version: 0.1.0
 appVersion: "1.0.0"
+maintainers:
+  - name: Innovation Team
+    email: sjilani@innovationteam.com
+keywords:
+  - spring-boot
+  - config-server
+  - microservice
+  - configuration-management
+  - postgresql
+  - centralization
+home: https://github.com/innovationteam/loyalty-platform
+sources:
+  - https://github.com/innovationteam/loyalty-platform

@@ -1,4 +1,4 @@
-namespace: loyalty-platform
+namespace: ""
 
 zookeeper:
   enabled: true
@@ -29,3 +29,10 @@ kafka:
     size: 2Gi
     hostPath: /data/kafka
     storageClass: ""
+  config:
+    brokerId: 1
+    replicationFactor: 1
+    numPartitions: 1
+    logRetentionHours: 168
+    autoCreateTopics: true
+    heapOpts: "-Xmx512M -Xms512M"
